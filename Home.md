@@ -122,7 +122,7 @@ You can get both the Windows and Linux (both are 32-bit) executables of `croc` [
 
 Here are some syntax highlighters for code editors:
 
- * [vim](https://raw.github.com/JarrettBillingsley/Croc/master/downloads/croc.vim Croc Highlighter for).  Installation: copy the file to `~/.vim/syntax` (if those dirs don't exist, create them).  Then in `~/.vim/filetype.vim` (again, if it doesn't exist, create it), add:
+ * [Croc Highlighter for vim](https://raw.github.com/JarrettBillingsley/Croc/master/downloads/croc.vim).  Installation: copy the file to `~/.vim/syntax` (if those dirs don't exist, create them).  Then in `~/.vim/filetype.vim` (again, if it doesn't exist, create it), add:
 ```
 augroup filetypedetect
 au BufNewFile,BufRead *.croc setf croc
