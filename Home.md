@@ -29,7 +29,7 @@ Croc as a language is not tied to any specific implementation.  The reference im
    * [[Classes|LanguageSpec-Classes]] - The object-oriented aspects of Croc.
    * [[Modules|LanguageSpec-Modules]] - The largest blocks of organization in Croc, and how to work with them.
    * [[Metamethods|LanguageSpec-Metamethods]] - How to customize the behavior of objects and perform operator overloading.
-   * [[Grammar|LanguageSpec-NewtGrammar]] - The (mostly-correct) EBNF grammar for Croc.
+   * [[Grammar|LanguageSpec-CrocGrammar]] - The (mostly-correct) EBNF grammar for Croc.
  * [[Standard Library|StdLib-Intro]] - A library of common operations that accompanies Croc.
    * [[Base Library|StdLib-BaseLib]] - A set of simple/common functionality that doesn't fit anywhere else.
      * [[Modules Library|StdLib-ModuleLib]] - A subset of the base library that holds the functions and structures necessary for the Croc module system.
@@ -84,18 +84,18 @@ This is the documentation for the reference library implementation of Croc.
 The Croc Library Reference follows:
 
  * [[Compilation Options|API-CompilationOptions]] - Customize your build of Croc for different restrictions and capabilities.
- * [croc.alloc](http://jarrettbillingsley.github.com/Croc/docs/newt.alloc.html) - No real public interface, but it does define and explain the memory allocation function type that Croc uses to perform all its memory allocation.  See Croc.api for where it's used.
- * [croc.api](http://jarrettbillingsley.github.com/Croc/docs/newt.api.html) - The main file you should import when using Croc, this defines a few core functions and publicly imports most of the rest of the public API.
- * [croc.ast](http://jarrettbillingsley.github.com/Croc/docs/newt.ast.html) - This module holds the definitions of all the abstract syntax tree (AST) nodes used by the Croc compiler.  When the compiler gets the ability to provide you with an AST of some code, you'll be able to access all the members of these nodes.
- * [croc.bind](http://jarrettbillingsley.github.com/Croc/docs/newt.bind.html) - The binding library, which allows you to quickly exposts native D types and functions to Croc **(not complete yet)**.
- * [croc.commandline](http://jarrettbillingsley.github.com/Croc/docs/newt.commandline.html) - A Croc command-line interpreter which contains all the logic needed to embed a simple CLI in your app.  MDCL basically just wraps this.
- * [croc.compiler](http://jarrettbillingsley.github.com/Croc/docs/newt.compiler.html) - This module holds the public interface to the compiler.  Most of the time you won't need to deal with this.
- * [croc.ex](http://jarrettbillingsley.github.com/Croc/docs/newt.ex.html) - The "extension" library, a collection of non-essential but useful functionality to automate many common native API tasks such as building strings, checking parameters, and looking up dotted names.
- * [croc.interpreter](http://jarrettbillingsley.github.com/Croc/docs/newt.interpreter.html) - The vast majority of the Croc API lies in here.
- * [croc.serialization](http://jarrettbillingsley.github.com/Croc/docs/newt.serialization.html) - The APIs for serializing and deserializing compiled Croc functions.
- * [croc.types](http://jarrettbillingsley.github.com/Croc/docs/newt.types.html) - Type declarations used by the API, as well as some other variables and constants.
- * [croc.utils](http://jarrettbillingsley.github.com/Croc/docs/newt.utils.html) - A utility library with a bunch of non-Croc-specific functionality.
- * [croc.vm](http://jarrettbillingsley.github.com/Croc/docs/newt.vm.html) - A module with a few VM-related functions.
+ * [croc.alloc](http://jarrettbillingsley.github.com/Croc/docs/croc.alloc.html) - No real public interface, but it does define and explain the memory allocation function type that Croc uses to perform all its memory allocation.  See Croc.api for where it's used.
+ * [croc.api](http://jarrettbillingsley.github.com/Croc/docs/croc.api.html) - The main file you should import when using Croc, this defines a few core functions and publicly imports most of the rest of the public API.
+ * [croc.ast](http://jarrettbillingsley.github.com/Croc/docs/croc.ast.html) - This module holds the definitions of all the abstract syntax tree (AST) nodes used by the Croc compiler.  When the compiler gets the ability to provide you with an AST of some code, you'll be able to access all the members of these nodes.
+ * [croc.bind](http://jarrettbillingsley.github.com/Croc/docs/croc.bind.html) - The binding library, which allows you to quickly exposts native D types and functions to Croc **(not complete yet)**.
+ * [croc.commandline](http://jarrettbillingsley.github.com/Croc/docs/croc.commandline.html) - A Croc command-line interpreter which contains all the logic needed to embed a simple CLI in your app.  MDCL basically just wraps this.
+ * [croc.compiler](http://jarrettbillingsley.github.com/Croc/docs/croc.compiler.html) - This module holds the public interface to the compiler.  Most of the time you won't need to deal with this.
+ * [croc.ex](http://jarrettbillingsley.github.com/Croc/docs/croc.ex.html) - The "extension" library, a collection of non-essential but useful functionality to automate many common native API tasks such as building strings, checking parameters, and looking up dotted names.
+ * [croc.interpreter](http://jarrettbillingsley.github.com/Croc/docs/croc.interpreter.html) - The vast majority of the Croc API lies in here.
+ * [croc.serialization](http://jarrettbillingsley.github.com/Croc/docs/croc.serialization.html) - The APIs for serializing and deserializing compiled Croc functions.
+ * [croc.types](http://jarrettbillingsley.github.com/Croc/docs/croc.types.html) - Type declarations used by the API, as well as some other variables and constants.
+ * [croc.utils](http://jarrettbillingsley.github.com/Croc/docs/croc.utils.html) - A utility library with a bunch of non-Croc-specific functionality.
+ * [croc.vm](http://jarrettbillingsley.github.com/Croc/docs/croc.vm.html) - A module with a few VM-related functions.
 
 ## Library Tutorial
 
@@ -114,22 +114,22 @@ This is an informal introduction to using the native API.  It assumes that you m
 
 ## Try it out!
 
-The Croc distribution comes with a command-line interpreter called `newt`.  `newt` can be run in interactive mode (type the code in and it's run immediately), or it can be just run to execute a script file.  Because Croc allows for the Unix-style shebang (#!) at the beginning of scripts, you can use `newt` as the scripting host for Croc scripts (by putting "#!/path/to/newt" as the first line).
+The Croc distribution comes with a command-line interpreter called `croc`.  `croc` can be run in interactive mode (type the code in and it's run immediately), or it can be just run to execute a script file.  Because Croc allows for the Unix-style shebang (#!) at the beginning of scripts, you can use `croc` as the scripting host for Croc scripts (by putting "#!/path/to/croc" as the first line).
 
-You can get both the Windows and Linux (both are 32-bit) executables of `newt` [here](https://raw.github.com/JarrettBillingsley/Croc/master/downloads/croccli.zip).  The Linux version of `newt` is compiled with readline support, so you must have libreadline and libhistory installed.
+You can get both the Windows and Linux (both are 32-bit) executables of `croc` [here](https://raw.github.com/JarrettBillingsley/Croc/master/downloads/croccli.zip).  The Linux version of `croc` is compiled with readline support, so you must have libreadline and libhistory installed.
 
 ## Other Downloads
 
 Here are some syntax highlighters for code editors:
 
- * [vim](https://raw.github.com/JarrettBillingsley/Croc/master/downloads/newt.vim Croc Highlighter for).  Installation: copy the file to `~/.vim/syntax` (if those dirs don't exist, create them).  Then in `~/.vim/filetype.vim` (again, if it doesn't exist, create it), add:
+ * [vim](https://raw.github.com/JarrettBillingsley/Croc/master/downloads/croc.vim Croc Highlighter for).  Installation: copy the file to `~/.vim/syntax` (if those dirs don't exist, create them).  Then in `~/.vim/filetype.vim` (again, if it doesn't exist, create it), add:
 ```
 augroup filetypedetect
-au BufNewFile,BufRead *.newt setf newt
+au BufNewFile,BufRead *.croc setf croc
 augroup END
 ```
- * [ConTEXT](https://raw.github.com/JarrettBillingsley/Croc/master/downloads/newt.chl Croc Highlighter for). Installation: place in \YourConTEXTDir\Highlighters and restart ConTEXT.  It's registered with the .md extension.
- * [Kate](https://raw.github.com/JarrettBillingsley/Croc/master/downloads/newt.xml Croc Highlighter for). Installation: copy the file to ~/.kde/share/apps/katepart/syntax/ and it should just work.
+ * [Croc Highlighter for ConTEXT](https://raw.github.com/JarrettBillingsley/Croc/master/downloads/croc.chl). Installation: place in \YourConTEXTDir\Highlighters and restart ConTEXT.  It's registered with the .md extension.
+ * [Croc Highlighter for Kate](https://raw.github.com/JarrettBillingsley/Croc/master/downloads/croc.xml). Installation: copy the file to ~/.kde/share/apps/katepart/syntax/ and it should just work.
 
 ## Addon Libraries
 
