@@ -1,4 +1,3 @@
-
 # Lexical 
 
 The lexical phase splits the input source text into a stream of tokens.  This phase finds and rejects illegal characters and malformed tokens (such as a float literal of "4.5x").  
@@ -218,7 +217,7 @@ EscapeSequence:
 
 WysiwygString:
 	'@"' {Character | EndOfLine | '""'} '"'
-	'@* {Character | EndOfLine | **'} **
+	'@'' {Character | EndOfLine | ''''} **
 	'@`' {Character | EndOfLine | '``'} '`'
 ```
 
