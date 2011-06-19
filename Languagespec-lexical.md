@@ -1,15 +1,15 @@
 
-# Lexical
+# Lexical 
 
-The lexical phase splits the input source text into a stream of tokens.  This phase finds and rejects illegal characters and malformed tokens (such as a float literal of "4.5x").
+The lexical phase splits the input source text into a stream of tokens.  This phase finds and rejects illegal characters and malformed tokens (such as a float literal of "4.5x").  
 
 Croc source text consists of white space, end of lines, comments, and tokens, all followed by the end of file marker.
 
-Croc source text can be in ASCII (not extended ASCII, normal 7-bit ASCII) or any Unicode format (UTF-8, UTF-16, and UTF-32, and both little- and big-endian versions).
+Croc source text can be in ASCII (not extended ASCII, normal 7-bit ASCII) or any Unicode format (UTF-8, UTF-16, and UTF-32, and both little- and big-endian versions).  
 
-## Shebang
+## Shebang 
 
-Croc source files are allowed to begin their first line with what's called a 'shebang', which is a pound sign immediately followed by an exclamation point: `#!`.  This is commonly used on Posix systems to allow script files to be associated with a host program which runs them.  You can use MDCL as the script host for Croc scripts.  
+Croc source files are allowed to begin their first line with what's called a 'shebang', which is a pound sign immediately followed by an exclamation point: `#!`.  This is commonly used on Posix systems to allow script files to be associated with a host program which runs them.  You can use MDCL as the script host for Croc scripts.
 
 The shebang must be at the very beginning of the file -- the first and second characters (after any BOMs).  All text up to and including the end of the shebang line will be ignored.  It counts as a line, but is ignored by the compiler as if it were a comment.
 
@@ -34,7 +34,7 @@ EndOfLine:
 	EndOfFile
 ```
 
-Whitespace is generally ignored by Croc.  There is one exception.  The !EndOfLine element is one of the possible statement terminators (see the [[Statements|LanguageSpec-Statements]] section for information).  However, an !EndOfLine is not always interpreted as such, and may be ignored, such as if it comes in the middle of an expression or statement.
+Whitespace is generally ignored by Croc.  There is one exception.  The EndOfLine element is one of the possible statement terminators (see the [[Statements|LanguageSpec-Statements]] section for information).  However, an EndOfLine is not always interpreted as such, and may be ignored, such as if it comes in the middle of an expression or statement.
 
 ## End of File 
 
@@ -59,7 +59,7 @@ NestedComment:
 
 There are two types of comments in Croc: C++-style line comments, and block comments.  The block comments look like C-style block comments, but unlike in C, they can be nested.  Nesting comments They can be nested arbitrarily deep.
 
-## Tokens
+## Tokens 
 
 ```
 Token:
@@ -140,7 +140,7 @@ IdentifierChar:
 
 Identifiers starting with two underscores ("`__`") are reserved and cannot be used.  In fact, the lexical pass will fail if it comes across an identifier that starts with two underscores.
 
-## Keywords
+## Keywords 
 ```
 Keyword:
 	'as'
@@ -218,17 +218,17 @@ EscapeSequence:
 
 WysiwygString:
 	'@"' {Character | EndOfLine | '""'} '"'
-	'@'' {Character | EndOfLine | ''''} '''
+	'@* {Character | EndOfLine | **'} **
 	'@`' {Character | EndOfLine | '``'} '`'
 ```
 
 WYSIWYG string literals are allowed to contain doubled-up double quotes, in order to embed a double quote within the string.  For example:
 
-```minid
+```#!minid
 @"He said, ""come here!""" // same as the string literal "He said, \"come here!\""
 ```
 
-## Integer Literals
+## Integer Literals 
 ```
 IntLiteral:
 	Decimal
