@@ -217,7 +217,7 @@ EscapeSequence:
 
 WysiwygString:
 	'@"' {Character | EndOfLine | '""'} '"'
-	'@'' {Character | EndOfLine | ''''} **
+	'@'' {Character | EndOfLine | ''''} '''
 	'@`' {Character | EndOfLine | '``'} '`'
 ```
 
