@@ -1,12 +1,12 @@
 # Compilation
 
-An efficient implementation of any language requires compiling it from a textual form into some kind of easily (and quickly) executable form.  Newt is no different.
+An efficient implementation of any language requires compiling it from a textual form into some kind of easily (and quickly) executable form.  Croc is no different.
 
-Note that this part of the spec is not necessarily a binding contract for all implementations of Newt.  Other compilers may compile the source in a different way, using a single-pass compiler, adding layers of optimization, or even compiling it into a completely different format.  There is also nothing precluding Newt from being a natively compiled language.
+Note that this part of the spec is not necessarily a binding contract for all implementations of Croc.  Other compilers may compile the source in a different way, using a single-pass compiler, adding layers of optimization, or even compiling it into a completely different format.  There is also nothing precluding Croc from being a natively compiled language.
 
 ## Phases of Compilation 
 
-The Newt compiler conceptually has several phases of compilation, but in the interest of speed and lower memory consumption, some of them have been combined.
+The Croc compiler conceptually has several phases of compilation, but in the interest of speed and lower memory consumption, some of them have been combined.
 
 Here are the phases:
 
