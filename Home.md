@@ -25,7 +25,7 @@ There is an IRC channel, #croc on [freenode.net](http://freenode.net/), but I ha
 The documentation is split into five parts:
 
 * [Installation and Downloads](Installation) - Getting the Croc binaries and library source, as well as some additional downloads like syntax highlighters for code editors.
-* [Language Tutorials](Lang) - An informal hands-on introduction to the language. You can follow along by getting the Croc interpreter from the Installation page.
+* [Language Tutorials](Tutorial) - An informal hands-on introduction to the language. You can follow along by getting the Croc interpreter from the Installation page.
 * [Croc Standard Libraries](Stdlib) - Documentation for the libraries that come with Croc.
 * [Croc Language Specification](Spec) - The long, formal specification for Croc. ALL the features are documented here, and if you want a deeper understanding of the language, you should read this.
 * [Croc Native API](API) - Documentation and tutorials for using the native API for the reference implementation of Croc in D. If you want to embed Croc in a D app, this is what you need to read.
